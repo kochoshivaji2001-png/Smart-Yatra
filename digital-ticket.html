@@ -222,6 +222,35 @@
       </section>
     </main>
 
+      <section id="ivrSmsBooking" class="panel" aria-labelledby="ivrSmsTitle" style="margin-top:24px;">
+        <div class="section-title">
+          <div><p class="eyebrow">OFFLINE &amp; FEATURE-PHONE DEMO</p><h2 id="ivrSmsTitle">IVR &amp; SMS Ticket Booking</h2></div>
+          <span class="sample-tag">DEMO</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:12px;">
+          <div style="padding:16px;border:1px solid #d8e5f2;border-radius:12px;background:#f8fbff;">
+            <h3 style="margin:0 0 8px;">IVR Ticket Booking (Toll-Free)</h3>
+            <p style="margin:0 0 10px;font-size:14px;color:#415a77;">Dial <strong>1800-000-SMART</strong> (Demo) and select your route:</p>
+            <label class="field-label" for="ivrRouteSelect">Select Mandal Route</label>
+            <select id="ivrRouteSelect" style="width:100%;padding:8px;border-radius:8px;border:1px solid #c5d6e8;margin-bottom:10px;">
+              <option value="Paderu to Araku Valley">1 - Paderu to Araku Valley</option>
+              <option value="Chinthapalli to Paderu">2 - Chinthapalli to Paderu</option>
+              <option value="Ananthagiri to Araku Valley">3 - Ananthagiri to Araku Valley</option>
+            </select>
+            <button id="ivrBookBtn" class="primary-button" type="button">Simulate IVR Booking</button>
+            <p id="ivrStatus" class="field-feedback" role="status" aria-live="polite" style="margin-top:8px;"></p>
+          </div>
+          <div style="padding:16px;border:1px solid #d8e5f2;border-radius:12px;background:#f8fbff;">
+            <h3 style="margin:0 0 8px;">SMS Ticket Booking</h3>
+            <p style="margin:0 0 10px;font-size:14px;color:#415a77;">Format: <code>BOOK &lt;FROM&gt; &lt;TO&gt; &lt;SEATS&gt;</code></p>
+            <label class="field-label" for="smsCommandInput">SMS Command</label>
+            <input id="smsCommandInput" type="text" value="BOOK PADERU ARAKU 1" style="width:100%;padding:8px;border-radius:8px;border:1px solid #c5d6e8;margin-bottom:10px;">
+            <button id="smsBookBtn" class="secondary-button" type="button">Send Demo SMS</button>
+            <p id="smsStatus" class="field-feedback" role="status" aria-live="polite" style="margin-top:8px;"></p>
+          </div>
+        </div>
+      </section>
+
     <footer class="ticket-footer">
       <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
       <span>SMART MOVE IN WEB · FRONTEND DEMONSTRATION</span>
@@ -244,5 +273,22 @@
   <script src="transport-data.js?v=202612081100"></script>
   <script src="travel-id-demo.js?v=202612080001"></script>
   <script src="digital-ticket.js?v=202612080041"></script>
+  <script>
+    document.getElementById("ivrBookBtn")?.addEventListener("click", () => {
+      const route = document.getElementById("ivrRouteSelect").value;
+      const code = "IVR-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("ivrStatus").textContent = `Demo IVR confirmed for ${route}. Ref: ${code} (Not valid for travel).`;
+    });
+    document.getElementById("smsBookBtn")?.addEventListener("click", () => {
+      const cmd = document.getElementById("smsCommandInput").value.trim();
+      const status = document.getElementById("smsStatus");
+      if (!cmd) {
+        status.textContent = "Please enter an SMS command (e.g., BOOK PADERU ARAKU 1).";
+        return;
+      }
+      const code = "SMS-" + Math.floor(100000 + Math.random() * 900000);
+      status.textContent = `Demo SMS reply: "${cmd}" received. Ticket Ref: ${code} (Not valid for travel).`;
+    });
+  </script>
 </body>
 </html>

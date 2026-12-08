@@ -121,7 +121,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return matchesName && matchesVillage;
     });
 
-    if (distanceSort.value === "distance") {
+    if (distanceSort.value === "name") {
+      stops = stops.slice().sort((first, second) =>
+        String(first.name || "").localeCompare(String(second.name || ""))
+      );
+    } else if (distanceSort.value === "distance") {
       stops = stops.slice().sort((first, second) => {
         const firstDistance = Number.isFinite(first.distanceKm) ? first.distanceKm : Infinity;
         const secondDistance = Number.isFinite(second.distanceKm) ? second.distanceKm : Infinity;
@@ -844,7 +848,7 @@ document.addEventListener("DOMContentLoaded", () => {
     resetStopControls();
     populateVillageFilter(mandal.villages || []);
     renderVillageChips(mandal.villages || []);
-    distanceSort.disabled = !mandal.busStops.some((stop) => Number.isFinite(stop.distanceKm));
+    distanceSort.disabled = !mandal.busStops.length;
     updateViews();
     document.title = `${mandal.name} Bus Stops | SMART MOVE`;
     window.scrollTo({ top: 0, behavior: "smooth" });
