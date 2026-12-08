@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Conductor Dashboard | SMART MOVE</title>
+  <link rel="stylesheet" href="conductor-dashboard.css?v=202612080036">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Conductor dashboard navigation">
+      <a class="brand" href="#overview" aria-label="SMART MOVE conductor dashboard">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open dashboard navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+        <a class="nav-link" href="#activeJourney"><span class="nav-icon" aria-hidden="true">▰</span>Active Journey</a>
+        <a class="nav-link" href="#scanner"><span class="nav-icon" aria-hidden="true">▦</span>Travel ID Scanner</a>
+        <a class="nav-link" href="#passengers"><span class="nav-icon" aria-hidden="true">♙</span>Passengers</a>
+        <a class="nav-link" href="#tickets"><span class="nav-icon" aria-hidden="true">▤</span>Ticket Assistance</a>
+        <a class="nav-link" href="#routeInfo"><span class="nav-icon" aria-hidden="true">⌖</span>Route &amp; Stops</a>
+        <a class="nav-link" href="#profile"><span class="nav-icon" aria-hidden="true">◉</span>Conductor Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="sidebar-demo">FRONTEND DEMO · NO BACKEND</span>
+        <a class="logout-link" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="topbar-kicker">CONDUCTOR WORKSPACE</p>
+          <h1>Conductor Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="notification-wrap">
+            <button id="notificationButton" class="icon-button notification-button" type="button" aria-label="Show demo notifications" aria-expanded="false" aria-controls="notificationPanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+              <span class="notification-dot" aria-hidden="true"></span>
+            </button>
+            <div id="notificationPanel" class="notification-panel" hidden>
+              <strong>Demo notifications</strong>
+              <p>Route and stop updates will appear here when verified information is available.</p>
+            </div>
+          </div>
+          <div class="topbar-person">
+            <span class="avatar avatar-small" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#DDF5F8"/><circle cx="32" cy="24" r="12" fill="#0878E8"/><path d="M9 61c2-15 10-23 23-23s21 8 23 23" fill="#073B73"/><path d="M19 19q13-17 26 0" fill="none" stroke="#10253E" stroke-width="5" stroke-linecap="round"/></svg>
+            </span>
+            <span><strong>Demo Conductor</strong><small>Sample profile</small></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span></span> SMART MOVE IN WEB · CONDUCTOR VIEW</p>
+            <h2>Welcome, <span>Demo Conductor</span></h2>
+            <p id="todayLabel" class="muted-copy">Dashboard figures and profile details are sample data.</p>
+          </div>
+          <button id="dutyToggle" class="duty-toggle" type="button" aria-pressed="true">
+            <span class="duty-indicator"></span>
+            <span>Duty status</span>
+            <strong id="dutyStatusText">On duty · Demo</strong>
+          </button>
+        </div>
+
+        <div class="demo-banner" role="note">
+          <strong>Demonstration only</strong>
+          <span>All profile details, summary numbers and passenger records are sample data. Scanner checks only one fixed demo ID in this browser. No backend or database is connected; tickets are not valid for travel.</span>
+        </div>
+
+        <section id="overview" class="section-block" aria-labelledby="overviewTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">AT A GLANCE</p><h2 id="overviewTitle">Dashboard overview</h2></div>
+            <span class="sample-tag">SAMPLE FIGURES</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 4h6m-6 3h4"/></svg></span>
+              <div><span>Today's Journeys</span><strong>04</strong><small>Sample count</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon icon-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-1a4 4 0 0 0 0-7m4 18v-2a4 4 0 0 0-3-3.87"/></svg></span>
+              <div><span>Passengers Served</span><strong>28</strong><small>Sample count</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon icon-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16m-11 0v6m6-6v6"/></svg></span>
+              <div><span>Tickets Generated</span><strong>22</strong><small>Sample count · not real tickets</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon icon-navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h14M7 17v2m10-2v2M6 13V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M6 13h12"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></span>
+              <div><span>Active Bus Route</span><strong class="stat-text" id="overviewRoute">Not assigned</strong><small>Verified route data unavailable</small></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="activeJourney" class="section-block" aria-labelledby="activeJourneyTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">JOURNEY STATUS</p><h2 id="activeJourneyTitle">Active journey</h2></div>
+            <span class="status-chip status-muted"><i></i> No verified active journey</span>
+          </div>
+          <div class="journey-card">
+            <div class="journey-main">
+              <div class="journey-bus">
+                <span class="bus-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h14M7 17v2m10-2v2M6 13V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M6 13h12M8 13.5h2m4 0h2"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></span>
+                <div><span class="field-caption">BUS NUMBER</span><strong>Not assigned in demo data</strong></div>
+              </div>
+              <div class="journey-route">
+                <span class="field-caption">ROUTE NAME</span>
+                <strong id="activeRouteName">Route information will be updated soon.</strong>
+              </div>
+            </div>
+            <div class="journey-points">
+              <div class="journey-point"><span class="journey-point-icon start-point" aria-hidden="true"></span><span><small>Starting point</small><strong id="journeyStart">Not available</strong></span></div>
+              <div class="journey-line" aria-hidden="true"></div>
+              <div class="journey-point"><span class="journey-point-icon end-point" aria-hidden="true"></span><span><small>Destination</small><strong id="journeyDestination">Not available</strong></span></div>
+            </div>
+            <div class="journey-meta">
+              <div><span>Current stop</span><strong id="currentStop">Not available</strong></div>
+              <div><span>Upcoming stop</span><strong id="upcomingStop">Not available</strong></div>
+              <div><span>Journey status</span><strong id="journeyStatus">No live journey feed connected</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="scanner" class="section-block" aria-labelledby="scannerTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">PASSENGER CHECK-IN</p><h2 id="scannerTitle">Digital Travel ID scanner</h2></div>
+            <span class="sample-tag">DEMO ID ONLY</span>
+          </div>
+          <div class="scanner-grid">
+            <div class="scanner-panel panel">
+              <div class="panel-heading">
+                <div><h3>Scan a demo QR code</h3><p>Camera access is requested only after selecting Start QR Scanner.</p></div>
+                <span class="panel-icon" aria-hidden="true">▦</span>
+              </div>
+              <div class="camera-frame">
+                <video id="cameraPreview" playsinline muted aria-label="Camera preview for Travel ID QR scanning" hidden></video>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15h8l3-4h10l3 4h8v23H8z"/><circle cx="24" cy="26" r="7"/><path d="M5 7h38v34H5z"/></svg>
+                  <strong>QR camera preview</strong><span>Scan support depends on this browser.</span>
+                </div>
+              </div>
+              <div class="button-row">
+                <button id="startScannerButton" class="primary-button" type="button">Start QR Scanner</button>
+                <button id="stopScannerButton" class="secondary-button" type="button" hidden>Stop camera</button>
+              </div>
+              <p id="scannerStatus" class="inline-status" role="status" aria-live="polite">Scanner is not active. You can use manual demo ID entry.</p>
+            </div>
+
+            <div class="manual-panel panel">
+              <div class="panel-heading">
+                <div><h3>Manual demo check</h3><p>Only the fixed sample ID can produce a demo match.</p></div>
+                <span class="panel-icon panel-icon-cyan" aria-hidden="true">ID</span>
+              </div>
+              <form id="travelIdForm" class="form-stack" novalidate>
+                <label for="travelIdInput">Passenger Travel ID</label>
+                <input id="travelIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter demo Travel ID">
+                <div class="button-row">
+                  <button class="primary-button" type="submit">Check Demo ID</button>
+                  <button id="useDemoIdButton" class="secondary-button" type="button">Use Sample ID</button>
+                </div>
+              </form>
+              <div id="verificationResult" class="verification-result neutral-result" role="status" aria-live="polite">
+                <span id="verificationSymbol" aria-hidden="true">i</span>
+                <div><strong id="verificationTitle">No check performed</strong><p id="verificationMessage">This screen only checks the fixed sample identifier in your browser. It does not verify a real passenger.</p></div>
+              </div>
+              <p class="privacy-note">Do not enter real passenger IDs. No information is sent to a server or saved.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="passengers" class="section-block" aria-labelledby="passengersTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">SESSION PASSENGERS</p><h2 id="passengersTitle">Passenger management</h2></div>
+            <span class="sample-tag">LOCAL DEMO SESSION</span>
+          </div>
+          <div class="table-panel panel">
+            <div class="table-note">A sample passenger appears here only after a local demo-ID match. This list is temporary and is not saved.</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Passenger Travel ID</th><th scope="col">Passenger name</th><th scope="col">Boarding stop</th><th scope="col">Destination</th><th scope="col">Verification status</th></tr></thead>
+                <tbody id="passengerTableBody"><tr class="empty-row"><td colspan="5">No demo passenger checked in this session.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tickets" class="section-block" aria-labelledby="ticketsTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">TRAVEL SUPPORT</p><h2 id="ticketsTitle">Ticket assistance</h2></div>
+            <span class="sample-tag">DEMO · NOT VALID FOR TRAVEL</span>
+          </div>
+          <div class="ticket-grid">
+            <form id="ticketForm" class="ticket-form panel">
+              <div class="panel-heading">
+                <div><h3>Prepare a demo ticket preview</h3><p>Requires a local match to the sample Travel ID.</p></div>
+                <span class="panel-icon panel-icon-cyan" aria-hidden="true">▤</span>
+              </div>
+              <label for="ticketTravelId">Passenger Travel ID</label>
+              <input id="ticketTravelId" type="text" readonly placeholder="Check demo ID first">
+              <div class="form-two">
+                <label>Starting stop<input id="ticketStart" type="text" placeholder="Enter sample stop"></label>
+                <label>Destination stop<input id="ticketEnd" type="text" placeholder="Enter sample destination"></label>
+              </div>
+              <div class="fare-row"><span>Fare</span><strong id="fareText">No verified fare data available</strong></div>
+              <p class="privacy-note">No fares or route stop details are currently available from verified project data.</p>
+              <button id="generateTicketButton" class="primary-button" type="submit" disabled>Generate Demo Ticket</button>
+              <p id="ticketStatus" class="inline-status" role="status" aria-live="polite">Check the sample ID and enter both stops to enable the preview.</p>
+            </form>
+            <article id="ticketPreview" class="ticket-preview panel" aria-labelledby="ticketPreviewTitle">
+              <div class="ticket-stamp">DEMO<br>NOT VALID</div>
+              <p class="eyebrow">SMART MOVE IN WEB</p>
+              <h3 id="ticketPreviewTitle">Ticket preview</h3>
+              <p class="ticket-empty">A demo ticket preview will appear here after you generate it.</p>
+              <div class="ticket-generated" hidden>
+                <div class="ticket-id-line"><span>Travel ID</span><strong id="previewTravelId">—</strong></div>
+                <div class="ticket-journey-line"><span id="previewStart">Starting stop</span><i aria-hidden="true"></i><span id="previewEnd">Destination</span></div>
+                <div class="ticket-fare-line"><span>Fare</span><strong>No verified fare available</strong></div>
+                <p id="previewTime" class="ticket-time"></p>
+              </div>
+              <p class="ticket-warning">DEMO – NOT VALID FOR TRAVEL</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="routeInfo" class="section-block" aria-labelledby="routeInfoTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">VERIFIED PROJECT DATA</p><h2 id="routeInfoTitle">Route and stop information</h2></div>
+            <span class="status-chip status-muted"><i></i> Route feed unavailable</span>
+          </div>
+          <div class="route-info-grid">
+            <div class="route-data-panel panel">
+              <div class="panel-heading"><div><h3>Available route data</h3><p>Read from the passenger module's shared mandal data.</p></div><span class="panel-icon" aria-hidden="true">⌖</span></div>
+              <label class="select-label" for="routeSelect">Select a verified route</label>
+              <select id="routeSelect" disabled><option value="">No verified routes are currently loaded</option></select>
+              <div id="routeSummary" class="route-summary" role="status" aria-live="polite">
+                <strong>No verified route information available.</strong>
+                <p>The existing passenger route data has no routes or stops yet. No route, stop sequence, assignment or live journey is being assumed.</p>
+              </div>
+            </div>
+            <div class="stops-panel panel">
+              <div class="panel-heading"><div><h3>Stops and reminders</h3><p>Intermediate stops, boarding details and destinations.</p></div><span class="panel-icon panel-icon-cyan" aria-hidden="true">↕</span></div>
+              <ol id="routeStopsList" class="stop-timeline">
+                <li class="empty-stop">Verified stop sequence will appear when route data is provided.</li>
+              </ol>
+              <div class="reminder-box">
+                <strong>Passenger reminders</strong>
+                <p id="boardingReminder">Boarding stop details are not available.</p>
+                <p id="destinationReminder">Destination reminders are not available.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="profile" class="section-block" aria-labelledby="profileTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">CONDUCTOR DETAILS</p><h2 id="profileTitle">Conductor profile</h2></div>
+            <span class="sample-tag">SAMPLE PROFILE</span>
+          </div>
+          <div class="profile-card panel">
+            <div class="profile-identity">
+              <span class="avatar avatar-large" role="img" aria-label="Illustrated sample conductor profile photo">
+                <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#DDF5F8"/><circle cx="48" cy="35" r="18" fill="#0878E8"/><path d="M13 94c3-22 16-34 35-34s32 12 35 34" fill="#073B73"/><path d="M28 27q20-25 40 0" fill="none" stroke="#10253E" stroke-width="7" stroke-linecap="round"/></svg>
+              </span>
+              <div><h3>Demo Conductor</h3><p>Illustrated placeholder · sample data only</p></div>
+            </div>
+            <dl class="profile-details">
+              <div><dt>Conductor ID</dt><dd>SM-COND-DEMO-01</dd></div>
+              <div><dt>Assigned bus</dt><dd>Not assigned in demo data</dd></div>
+              <div><dt>Assigned route</dt><dd id="profileRoute">No verified route assigned</dd></div>
+              <div><dt>Duty status</dt><dd id="profileDutyStatus">On duty · Demo</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span><span>CONDUCTOR DEMONSTRATION · FRONTEND ONLY</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="transport-data.js?v=202612081100"></script>
+  <script src="travel-id-demo.js?v=202612080001"></script>
+  <script src="conductor-dashboard.js?v=202612080036"></script>
+</body>
+</html>

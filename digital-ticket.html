@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Digital Ticket Generation | SMART MOVE</title>
+  <link rel="stylesheet" href="digital-ticket.css?v=202612080041">
+</head>
+<body>
+  <div class="ticket-shell">
+    <header class="ticket-header">
+      <a class="brand" href="passenger-dashboard.html" aria-label="SMART MOVE passenger dashboard">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Ticket navigation">
+        <a href="passenger-dashboard.html">Passenger Dashboard</a>
+        <a href="conductor-dashboard.html">Conductor Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="ticket-main">
+      <section class="page-heading" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow"><span></span> SMART MOVE IN WEB</p>
+          <h1 id="pageTitle">Digital Ticket Generation</h1>
+          <p>Prepare a local ticket preview for a sample journey. This frontend demo does not issue valid tickets.</p>
+        </div>
+        <span class="demo-pill">DEMO TICKET · NOT VALID FOR TRAVEL</span>
+      </section>
+
+      <div class="demo-notice" role="note">
+        <strong>Demonstration only</strong>
+        <span>Travel ID, journey history and generated ticket references use local sample data. No backend or database is connected. A preview is not an official ticket or proof of booking.</span>
+      </div>
+
+      <section class="ticket-workspace" aria-label="Ticket assistance and preview">
+        <section class="builder-panel panel" aria-labelledby="builderTitle">
+          <div class="section-title">
+            <div><p class="eyebrow">JOURNEY DETAILS</p><h2 id="builderTitle">Ticket assistance</h2></div>
+            <span class="sample-tag">LOCAL DEMO</span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Ticket assistance mode">
+            <button id="passengerModeButton" class="mode-button active" type="button" role="tab" aria-selected="true" aria-controls="passengerModePanel">
+              <span aria-hidden="true">♙</span> Passenger assistance
+            </button>
+            <button id="conductorModeButton" class="mode-button" type="button" role="tab" aria-selected="false" aria-controls="conductorModePanel">
+              <span aria-hidden="true">▤</span> Conductor-assisted
+            </button>
+          </div>
+
+          <form id="ticketForm" class="ticket-form" novalidate>
+            <div id="passengerModePanel" class="mode-panel" role="tabpanel" aria-labelledby="passengerModeButton">
+              <div class="demo-passenger-card">
+                <span class="passenger-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#DDF5F8"/><circle cx="32" cy="24" r="12" fill="#0878E8"/><path d="M9 61c2-15 10-23 23-23s21 8 23 23" fill="#073B73"/></svg>
+                </span>
+                <span><small>SAMPLE PASSENGER · DEMO ID</small><strong id="passengerName">Demo Passenger</strong><span id="passengerTravelId">SM-DEMO-7F3A92</span></span>
+              </div>
+              <p class="mode-note">Use the fixed sample passenger profile. No real passenger lookup takes place.</p>
+            </div>
+
+            <div id="conductorModePanel" class="mode-panel" role="tabpanel" aria-labelledby="conductorModeButton" hidden>
+              <label class="field-label" for="conductorTravelIdInput">Enter or scan passenger Travel ID</label>
+              <div class="inline-field">
+                <input id="conductorTravelIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter demo Travel ID">
+                <button id="verifyTravelIdButton" class="secondary-button" type="button">Check demo ID</button>
+              </div>
+              <div class="scanner-controls">
+                <div class="camera-frame">
+                  <video id="cameraPreview" playsinline muted aria-label="Camera preview for demo ticket QR scanning" hidden></video>
+                  <div id="cameraPlaceholder" class="camera-placeholder">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15h8l3-4h10l3 4h8v23H8z"/><circle cx="24" cy="26" r="7"/><path d="M5 7h38v34H5z"/></svg>
+                    <span>Optional demo QR scanner</span>
+                  </div>
+                </div>
+                <div class="scanner-actions">
+                  <button id="startScannerButton" class="secondary-button" type="button">Scan demo QR</button>
+                  <button id="stopScannerButton" class="text-button" type="button" hidden>Stop camera</button>
+                  <p id="scannerStatus" class="field-feedback" role="status" aria-live="polite">Camera scanning is not active. You can enter the demo ID manually.</p>
+                </div>
+              </div>
+              <div id="conductorIdResult" class="id-result" role="status" aria-live="polite">
+                <strong id="conductorIdTitle">Demo ID not checked</strong>
+                <span id="conductorIdMessage">Only the fixed demo ID is recognized. This is not real passenger verification.</span>
+              </div>
+            </div>
+
+            <div class="form-divider"><span>Journey information</span></div>
+
+            <div class="location-grid">
+              <label id="originSelectWrap" class="field-label" for="originSelect" hidden>
+                Starting stop
+                <select id="originSelect"><option value="">Select a verified starting stop</option></select>
+              </label>
+              <label id="destinationSelectWrap" class="field-label" for="destinationSelect" hidden>
+                Destination stop
+                <select id="destinationSelect"><option value="">Select a verified destination</option></select>
+              </label>
+              <label id="originManualWrap" class="field-label" for="originManual">
+                Starting location <span class="field-hint">Demo entry · verified stops unavailable</span>
+                <input id="originManual" type="text" maxlength="80" autocomplete="off" placeholder="Enter a sample starting location">
+              </label>
+              <label id="destinationManualWrap" class="field-label" for="destinationManual">
+                Destination <span class="field-hint">Demo entry · verified stops unavailable</span>
+                <input id="destinationManual" type="text" maxlength="80" autocomplete="off" placeholder="Enter a sample destination">
+              </label>
+            </div>
+
+            <label class="field-label" for="routeSelect">
+              Selected bus route
+              <select id="routeSelect" disabled><option value="">Route information currently unavailable</option></select>
+            </label>
+
+            <div class="journey-meta-grid">
+              <label class="field-label" for="journeyDate">Journey date
+                <input id="journeyDate" type="date">
+              </label>
+              <label class="field-label" for="passengerCount">Passenger count
+                <input id="passengerCount" type="number" min="1" max="6" step="1" value="1" inputmode="numeric">
+              </label>
+            </div>
+
+            <div class="fare-panel" aria-live="polite">
+              <span class="fare-icon" aria-hidden="true">₹</span>
+              <span><small>FARE INFORMATION</small><strong id="fareText">Fare information currently unavailable.</strong></span>
+            </div>
+
+            <label class="confirm-row">
+              <input id="confirmJourney" type="checkbox">
+              <span>I confirm these journey details are for a demonstration preview only.</span>
+            </label>
+            <button id="previewTicketButton" class="primary-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16m-11 0v6m6-6v6"/></svg>
+              Preview Demo Ticket
+            </button>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite">Enter journey details and confirm to preview a demo ticket.</p>
+          </form>
+        </section>
+
+        <section class="preview-column" aria-labelledby="previewHeading">
+          <div class="section-title preview-title">
+            <div><p class="eyebrow">TICKET PREVIEW</p><h2 id="previewHeading">Your journey card</h2></div>
+            <span class="preview-state" id="previewState">NOT GENERATED</span>
+          </div>
+
+          <article id="ticketCard" class="ticket-card" aria-label="Demo ticket preview">
+            <div class="ticket-card-top">
+              <div class="ticket-brand">
+                <span class="ticket-mark" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span><strong>SMART MOVE</strong><small>IN WEB</small></span>
+              </div>
+              <span class="validity-stamp">DEMO<br>NOT VALID</span>
+            </div>
+
+            <div id="ticketPlaceholder" class="ticket-placeholder">
+              <span class="placeholder-icon" aria-hidden="true">▤</span>
+              <strong>Ticket preview is waiting</strong>
+              <span>Confirm journey details to create a sample ticket card.</span>
+            </div>
+
+            <div id="ticketDetails" class="ticket-details" hidden>
+              <div class="ticket-reference">
+                <span><small>DEMO TICKET REFERENCE</small><strong id="ticketReference">—</strong></span>
+                <span id="ticketStatus" class="ticket-status">PREVIEW · NOT ISSUED</span>
+              </div>
+              <div class="ticket-route">
+                <div><small>FROM</small><strong id="ticketOrigin">—</strong></div>
+                <span class="route-arrow" aria-hidden="true"></span>
+                <div><small>TO</small><strong id="ticketDestination">—</strong></div>
+              </div>
+              <div class="ticket-information">
+                <div><span>Passenger Travel ID</span><strong id="ticketPassengerId">—</strong></div>
+                <div><span>Passenger count</span><strong id="ticketPassengerCount">—</strong></div>
+                <div><span>Selected route</span><strong id="ticketRoute">—</strong></div>
+                <div><span>Journey date</span><strong id="ticketJourneyDate">—</strong></div>
+                <div><span>Fare</span><strong id="ticketFare">Fare information currently unavailable.</strong></div>
+              </div>
+              <div class="ticket-qr-row">
+                <div id="ticketQr" class="ticket-qr" aria-label="QR code for non-sensitive demo ticket reference">
+                  <span>Demo QR loads after preview.</span>
+                </div>
+                <span class="qr-caption">DEMO TICKET ID ONLY<br>No passenger details in QR</span>
+              </div>
+            </div>
+
+            <div class="ticket-card-bottom">
+              <strong>DEMO TICKET – NOT VALID FOR TRAVEL</strong>
+              <span>No official ticket has been issued.</span>
+            </div>
+          </article>
+
+          <div class="ticket-actions">
+            <button id="downloadTicketButton" class="secondary-button" type="button" disabled>Download Ticket</button>
+            <button id="printTicketButton" class="secondary-button" type="button" disabled>Print Ticket</button>
+            <button id="shareTicketButton" class="secondary-button" type="button" disabled>Share Ticket</button>
+          </div>
+          <p id="actionStatus" class="action-status" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="history-section" aria-labelledby="historyTitle">
+        <div class="section-title">
+          <div><p class="eyebrow">SAMPLE HISTORY</p><h2 id="historyTitle">Ticket history</h2></div>
+          <span class="sample-tag">EXAMPLE RECORDS · NOT ISSUED</span>
+        </div>
+        <p class="history-note">The entries below are derived from sample Travel ID journey data. They are not real bookings. New ticket previews are kept only in the current page and are not saved to history.</p>
+        <div class="history-table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Ticket reference</th><th scope="col">Journey details</th><th scope="col">Date</th><th scope="col">Ticket status</th><th scope="col">Action</th></tr>
+            </thead>
+            <tbody id="ticketHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ticket-footer">
+      <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
+      <span>SMART MOVE IN WEB · FRONTEND DEMONSTRATION</span>
+    </footer>
+  </div>
+
+  <dialog id="shareDialog" class="share-dialog" aria-labelledby="shareTitle">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close share dialog">×</button></form>
+    <p class="eyebrow">DEMO SHARE</p>
+    <h2 id="shareTitle">Share ticket preview</h2>
+    <p>This only prepares a sample message. It does not share or send a ticket automatically.</p>
+    <textarea id="shareMessage" readonly rows="4" aria-label="Demo ticket share message"></textarea>
+    <div class="dialog-actions">
+      <button id="copyShareButton" class="primary-button" type="button">Copy demo message</button>
+      <button id="closeShareButton" class="secondary-button" type="button">Close</button>
+    </div>
+    <p id="shareStatus" class="action-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <script src="transport-data.js?v=202612081100"></script>
+  <script src="travel-id-demo.js?v=202612080001"></script>
+  <script src="digital-ticket.js?v=202612080041"></script>
+</body>
+</html>

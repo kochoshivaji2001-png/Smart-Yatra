@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Conductor Demo Verification | SMART MOVE</title>
+  <link rel="stylesheet" href="conductor-verification.css?v=202612080002">
+</head>
+<body>
+  <div class="verification-shell">
+    <header class="verification-header">
+      <a class="brand" href="passenger-dashboard.html" aria-label="SMART MOVE passenger dashboard">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <a class="back-link" href="digital-travel-id.html">Back to Digital Travel ID</a>
+    </header>
+
+    <main class="verification-main">
+      <section class="verification-heading" aria-labelledby="verificationTitle">
+        <div>
+          <p class="eyebrow">CONDUCTOR TOOL · FRONTEND DEMO</p>
+          <h1 id="verificationTitle">Travel ID verification</h1>
+          <p>Scan the demo QR when browser support is available, or enter the demo ID manually.</p>
+        </div>
+        <span class="demo-pill">NOT REAL PASSENGER VERIFICATION</span>
+      </section>
+
+      <div class="demo-notice" role="note">
+        <strong>Demonstration only</strong>
+        <span>This page checks one fixed sample identifier in your browser. It does not connect to a passenger database or verify a real person.</span>
+      </div>
+
+      <div class="verification-grid">
+        <section class="scan-panel" aria-labelledby="scanTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">QR SCAN</p>
+              <h2 id="scanTitle">Scan demo QR code</h2>
+            </div>
+            <span class="scan-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 8h3v3H8zm5 5h3v3h-3zm1-5h2v2h-2"/></svg>
+            </span>
+          </div>
+          <p class="panel-copy">Camera access is requested only after you select Scan QR Code. If scanning is unsupported or unavailable, use manual demo verification.</p>
+          <div class="camera-frame" id="cameraFrame">
+            <video id="cameraPreview" playsinline muted aria-label="Camera preview for QR scanning" hidden></video>
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15h8l3-4h10l3 4h8v23H8z"/><circle cx="24" cy="26" r="7"/><path d="M5 7h38v34H5z"/></svg>
+              <span>Camera preview appears here when supported</span>
+            </div>
+          </div>
+          <div class="scan-actions">
+            <button id="scanQrButton" class="primary-button" type="button">Scan QR Code</button>
+            <button id="stopCameraButton" class="secondary-button" type="button" hidden>Stop camera</button>
+          </div>
+          <p id="scanStatus" class="scan-status" role="status" aria-live="polite">Scanning is not active.</p>
+        </section>
+
+        <section class="manual-panel" aria-labelledby="manualTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">MANUAL DEMO CHECK</p>
+              <h2 id="manualTitle">Enter Travel ID</h2>
+            </div>
+          </div>
+          <form id="verificationForm" novalidate>
+            <label for="travelIdInput">Travel ID or demo QR content</label>
+            <input id="travelIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="For example: SM-DEMO-7F3A92">
+            <div class="manual-actions">
+              <button class="primary-button" type="submit">Check demo ID</button>
+              <button id="useDemoIdButton" class="secondary-button" type="button">Use demo ID</button>
+            </div>
+          </form>
+
+          <section id="verificationResult" class="verification-result result-neutral" role="status" aria-live="polite" aria-labelledby="resultTitle">
+            <span class="result-symbol" aria-hidden="true">i</span>
+            <div>
+              <h3 id="resultTitle">No check performed</h3>
+              <p id="resultMessage">Enter the sample Travel ID to see the demonstration result. No real passenger verification will take place.</p>
+            </div>
+          </section>
+          <p class="privacy-note">The only accepted value is the non-sensitive demo identifier. Do not enter real passenger IDs on this demonstration page.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="verification-footer">
+      <span>SMART MOVE IN WEB</span>
+      <span>DEMO VERIFICATION · NO DATABASE CONNECTION</span>
+    </footer>
+  </div>
+  <script src="travel-id-demo.js?v=202612080001"></script>
+  <script src="conductor-verification.js?v=202612080002"></script>
+</body>
+</html>

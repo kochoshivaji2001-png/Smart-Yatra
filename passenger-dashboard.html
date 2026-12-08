@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Choose a Mandal | SMART MOVE</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="passenger-dashboard.css?v=202612081100">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SMART MOVE home">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <div class="header-meta">
+        <a class="district-badge voice-assistant-nav" href="voice-assistant.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg>
+          Voice Assistant
+        </a>
+        <span class="district-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Alluri Sitarama Raju District
+        </span>
+        <span class="step-badge"><span id="currentStep">STEP 1</span> <span>OF 3</span></span>
+        <button class="logout-button" id="logoutButton" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="welcome-banner" id="welcomeBanner" role="status" aria-live="polite"></div>
+
+    <main class="main-content">
+      <section id="mandalSelection" class="selection-view" aria-labelledby="pageTitle">
+        <div class="intro">
+          <p class="eyebrow"><span></span> PASSENGER DASHBOARD</p>
+          <h1 id="pageTitle">Choose your <span>mandal</span></h1>
+          <p class="intro-copy">Select a mandal in ASR District to explore its travel information.</p>
+          <div class="selection-count"><strong>11</strong> mandals in Alluri Sitarama Raju District</div>
+        </div>
+        <div id="mandalGrid" class="mandal-grid" aria-label="ASR District mandals"></div>
+      </section>
+
+      <section id="mandalDetails" class="details-view" aria-labelledby="selectedMandalName" hidden>
+        <button id="backToMandals" class="back-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+          Back to All Mandals
+        </button>
+        <div class="details-heading">
+          <span class="details-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <div>
+            <p class="eyebrow"><span></span> SMART MOVE IN WEB</p>
+            <h1 id="selectedMandalName"></h1>
+          </div>
+        </div>
+        <p id="selectedMandalDescription" class="details-copy">Demo stop locations are approximate and are not verified for navigation.</p>
+
+        <section class="stops-section" aria-labelledby="stopsTitle">
+          <div class="stops-heading">
+            <div>
+              <p class="eyebrow">LOCAL TRANSPORT</p>
+              <h2 id="stopsTitle">Nearby Bus Stops</h2>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Bus stop view">
+              <button id="listViewButton" class="view-button active" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                List View
+              </button>
+              <button id="mapViewButton" class="view-button" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-12v15"/></svg>
+                Map View
+              </button>
+            </div>
+          </div>
+
+          <div class="village-list-panel" aria-labelledby="villageListTitle">
+            <div class="village-list-heading">
+              <strong id="villageListTitle">Villages in this mandal</strong>
+              <span>DEMO DATA · NOT VERIFIED</span>
+            </div>
+            <div id="villageChips" class="village-chips" aria-label="Select a village"></div>
+          </div>
+
+          <div class="stop-tools">
+            <label class="stop-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="stopSearch" type="search" placeholder="Search bus stops" autocomplete="off" aria-label="Search by bus stop name">
+              <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>Clear</button>
+            </label>
+            <label class="filter-control">
+              <span>Village</span>
+              <select id="villageFilter" aria-label="Filter by village">
+                <option value="">All villages</option>
+              </select>
+            </label>
+            <label class="filter-control distance-filter">
+              <span>Sort by</span>
+              <select id="distanceSort" aria-label="Sort bus stops by distance" disabled>
+                <option value="none">Default order</option>
+                <option value="distance">Distance: nearest first</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="listView" class="stops-view">
+            <div id="stopList" class="stop-list" aria-live="polite"></div>
+          </div>
+          <div id="mapView" class="stops-view map-view" hidden>
+            <div id="stopsMap" class="map-canvas" aria-label="Map of approximate demo bus stops"></div>
+            <div id="mapEmptyState" class="map-empty" hidden></div>
+          </div>
+          <p id="stopFeedback" class="stop-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section id="routeExplorer" class="route-view" aria-labelledby="routeExplorerTitle" hidden>
+        <button id="backToStops" class="back-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+          Back to Nearby Stops
+        </button>
+        <div class="route-page-heading">
+          <p class="eyebrow"><span></span> ROUTE EXPLORER</p>
+          <h1 id="routeExplorerTitle">Available Bus Routes</h1>
+          <p id="routeContext" class="details-copy"></p>
+        </div>
+
+        <form id="routeSearchForm" class="route-search-panel">
+          <label class="route-field">
+            <span>Mandal</span>
+            <select id="routeMandalSelect" required></select>
+          </label>
+          <label class="route-field">
+            <span>Bus stop</span>
+            <select id="routeStopSelect">
+              <option value="">All stops</option>
+            </select>
+          </label>
+          <label class="route-field">
+            <span>Starting location</span>
+            <input id="routeOriginSearch" type="search" placeholder="Search starting point">
+          </label>
+          <label class="route-field">
+            <span>Destination</span>
+            <input id="routeDestinationSearch" type="search" placeholder="Search destination">
+          </label>
+          <button class="find-routes-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            Find Routes
+          </button>
+        </form>
+
+        <div class="route-results-heading">
+          <h2>Routes from this stop</h2>
+          <span id="routeCount" class="route-count"></span>
+        </div>
+        <div id="routeList" class="route-list" aria-live="polite"></div>
+        <p id="routeSearchFeedback" class="stop-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="routeDetails" class="route-view route-detail-view" aria-labelledby="routeDetailTitle" hidden>
+        <button id="backToRoutes" class="back-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+          Back to Available Routes
+        </button>
+        <div class="route-page-heading">
+          <p class="eyebrow"><span></span> FULL ROUTE DETAILS</p>
+          <h1 id="routeDetailTitle"></h1>
+          <p id="routeDetailContext" class="details-copy"></p>
+          <a id="trackBusLink" class="track-bus-link" href="live-tracking.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M7 17v2m10-2v2M6 13V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M6 13h12"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg>
+            Track This Bus
+          </a>
+        </div>
+
+        <section class="journey-info" aria-label="Journey information">
+          <article class="journey-point">
+            <span class="journey-dot start"></span>
+            <div><small>STARTING LOCATION</small><strong id="routeStartPoint"></strong></div>
+          </article>
+          <article class="journey-point">
+            <span class="journey-dot destination"></span>
+            <div><small>DESTINATION</small><strong id="routeDestination"></strong></div>
+          </article>
+          <article class="journey-metric">
+            <small>TOTAL DISTANCE</small>
+            <strong id="routeDistance"></strong>
+          </article>
+          <article class="journey-metric">
+            <small>ESTIMATED DURATION</small>
+            <strong id="routeDuration"></strong>
+          </article>
+        </section>
+
+        <section class="route-journey-tracker" aria-labelledby="journeyTrackerTitle">
+          <div class="journey-selection-row">
+            <label>
+              <span>Boarding point</span>
+              <select id="boardingPointSelect" aria-label="Select boarding point"></select>
+            </label>
+            <label>
+              <span>Destination</span>
+              <select id="destinationPointSelect" aria-label="Select destination"></select>
+            </label>
+          </div>
+          <p class="route-demo-notice">DEMO ROUTE · Stop sequence and map points are illustrative, not verified transport data.</p>
+          <div class="transit-progress-panel">
+            <div class="transit-progress-heading">
+              <h2 id="journeyTrackerTitle">Transit Progress</h2>
+              <strong id="journeyProgressPercent">0%</strong>
+            </div>
+            <div id="journeyProgressBar" class="journey-progress-bar" role="progressbar" aria-label="Demo journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="journeyProgressFill"></span>
+            </div>
+            <div class="journey-progress-counts">
+              <span id="completedStopsText">0 completed</span>
+              <span id="remainingStopsText">0 remaining</span>
+            </div>
+            <p id="nextStopText" class="journey-next-stop" role="status" aria-live="polite">Select a demo route to begin.</p>
+            <p id="destinationArrivalMessage" class="journey-arrival-message"></p>
+            <button id="startDemoJourneyButton" class="start-demo-journey" type="button">Start Demo Journey</button>
+          </div>
+        </section>
+
+        <div class="route-detail-grid">
+          <section class="timeline-section" aria-labelledby="timelineTitle">
+            <h2 id="timelineTitle">Smart Route Timeline</h2>
+            <div class="timeline-legend" aria-label="Timeline status legend">
+              <span><i class="legend-boarding"></i> Boarding</span>
+              <span><i class="legend-current"></i> Current</span>
+              <span><i class="legend-upcoming"></i> Upcoming</span>
+              <span><i class="legend-destination"></i> Destination</span>
+            </div>
+            <ol id="routeTimeline" class="route-timeline"></ol>
+          </section>
+          <section class="route-map-section" aria-labelledby="routeMapTitle">
+            <div class="section-title-row">
+              <h2 id="routeMapTitle">Route Map</h2>
+              <span class="map-legend"><i></i> Selected stop</span>
+            </div>
+            <div id="routeMap" class="route-map-canvas" aria-label="Interactive map of the selected route"></div>
+            <div id="routeMapEmpty" class="map-empty" hidden></div>
+          </section>
+        </div>
+
+        <section class="passenger-instructions" aria-labelledby="instructionTitle">
+          <h2 id="instructionTitle">Before you travel</h2>
+          <ul>
+            <li>Reach your selected boarding stop.</li>
+            <li>Confirm the destination with the conductor.</li>
+            <li>Check the bus route before boarding.</li>
+            <li>Follow the upcoming stop information.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
+      <span>SMART MOVE IN WEB</span>
+    </footer>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="transport-data.js?v=202612081100"></script>
+  <script src="passenger-dashboard.js?v=202612081101"></script>
+</body>
+</html>

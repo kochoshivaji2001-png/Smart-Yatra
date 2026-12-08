@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Admin Dashboard | SMART MOVE</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="sidebar" id="adminSidebar" aria-label="Admin dashboard navigation">
+      <a class="brand" href="#overview" aria-label="SMART MOVE Admin Dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-copy"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open dashboard navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Dashboard sections">
+        <button class="nav-link active" type="button" data-view="overview"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</button>
+        <button class="nav-link" type="button" data-view="mandals"><span class="nav-icon" aria-hidden="true">⌖</span>Mandal Management</button>
+        <button class="nav-link" type="button" data-view="stops"><span class="nav-icon" aria-hidden="true">⌘</span>Bus Stop Management</button>
+        <button class="nav-link" type="button" data-view="routes"><span class="nav-icon" aria-hidden="true">⇢</span>Route Management</button>
+        <button class="nav-link" type="button" data-view="buses"><span class="nav-icon" aria-hidden="true">▰</span>Bus Management</button>
+        <button class="nav-link" type="button" data-view="passengers"><span class="nav-icon" aria-hidden="true">♙</span>Passenger Management</button>
+        <button class="nav-link" type="button" data-view="conductors"><span class="nav-icon" aria-hidden="true">♧</span>Conductor Management</button>
+        <button class="nav-link" type="button" data-view="tickets"><span class="nav-icon" aria-hidden="true">▤</span>Ticket Management</button>
+        <button class="nav-link" type="button" data-view="reports"><span class="nav-icon" aria-hidden="true">▥</span>Reports &amp; Analytics</button>
+        <button class="nav-link" type="button" data-view="notifications"><span class="nav-icon" aria-hidden="true">◉</span>Notifications</button>
+        <button class="nav-link" type="button" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="sidebar-note">FRONTEND DEMO · LOCAL ONLY</span>
+        <a class="logout-link" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+          Return to Login
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="topbar-kicker">SMART MOVE IN WEB · ADMIN WORKSPACE</p>
+          <h1 id="viewTitle">Dashboard Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-chip"><i aria-hidden="true"></i>DEMO · NOT LIVE</span>
+          <button class="admin-profile" id="profileShortcut" type="button" aria-label="Open admin settings">
+            <span class="admin-avatar" aria-hidden="true">AD</span>
+            <span><strong id="adminNameDisplay">Demo Admin</strong><small>Sample administrator</small></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="demo-banner" role="note">
+          <span class="demo-banner-icon" aria-hidden="true">i</span>
+          <p><strong>Frontend demonstration only.</strong> Records and changes on this page are temporary and reset when it reloads. No accounts, transport records, notifications, or reports are sent or saved. Only loaded verified transport data is shown as verified.</p>
+        </div>
+
+        <section class="view active" id="view-overview" data-view-panel="overview" aria-labelledby="overviewHeading">
+          <div class="welcome-row">
+            <div><p class="eyebrow"><span></span>TRANSPORT MANAGEMENT</p><h2 id="overviewHeading">Welcome, <span id="welcomeAdminName">Demo Admin</span></h2><p class="muted-copy">A local preview of SMART MOVE administration for ASR District.</p></div>
+            <button class="button button-primary" type="button" data-go-view="mandals">Explore 11 Mandals <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="stat-grid" id="overviewStats" aria-label="Dashboard summary"></div>
+          <div class="chart-grid">
+            <section class="panel chart-panel" aria-labelledby="passengerActivityTitle">
+              <div class="panel-heading"><div><p class="eyebrow">ILLUSTRATIVE DEMO DATA</p><h3 id="passengerActivityTitle">Passenger activity</h3></div><span class="chart-icon icon-blue">↗</span></div>
+              <div class="chart-legend"><span class="legend-dot blue-dot"></span>Sample activity · not real passenger counts</div>
+              <div class="bar-chart" id="passengerActivityChart" role="img" aria-label="Illustrative passenger activity chart"></div>
+            </section>
+            <section class="panel chart-panel" aria-labelledby="ticketActivityTitle">
+              <div class="panel-heading"><div><p class="eyebrow">ILLUSTRATIVE DEMO DATA</p><h3 id="ticketActivityTitle">Ticket activity</h3></div><span class="chart-icon icon-cyan">▤</span></div>
+              <div class="chart-legend"><span class="legend-dot cyan-dot"></span>Sample previews · not issued tickets</div>
+              <div class="bar-chart" id="ticketActivityChart" role="img" aria-label="Illustrative ticket activity chart"></div>
+            </section>
+            <section class="panel chart-panel" aria-labelledby="routeUsageTitle">
+              <div class="panel-heading"><div><p class="eyebrow">ILLUSTRATIVE DEMO DATA</p><h3 id="routeUsageTitle">Route usage</h3></div><span class="chart-icon icon-navy">⇢</span></div>
+              <div class="chart-legend"><span class="legend-dot navy-dot"></span>Placeholder series · not actual routes</div>
+              <div class="bar-chart horizontal-chart" id="routeUsageChart" role="img" aria-label="Illustrative route usage chart"></div>
+              <p class="chart-footnote">No verified route usage is currently loaded.</p>
+            </section>
+            <section class="panel chart-panel mandal-chart-panel" aria-labelledby="mandalInfoTitle">
+              <div class="panel-heading"><div><p class="eyebrow">SHARED VERIFIED DATA</p><h3 id="mandalInfoTitle">Mandal-wise transport information</h3></div><span class="chart-icon icon-cyan">⌖</span></div>
+              <div class="chart-legend"><span class="legend-dot cyan-dot"></span>Loaded verified stop / route records</div>
+              <div class="mandal-bars" id="mandalInfoChart"></div>
+              <p class="chart-footnote">A zero means no verified stop or route records are loaded for that mandal.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-mandals" data-view-panel="mandals" aria-labelledby="mandalsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>ASR DISTRICT</p><h2 id="mandalsHeading">Mandal Management</h2><p class="muted-copy">Each mandal is listed independently. Stops and routes are shown only when verified data is loaded.</p></div><span class="count-pill">11 MANDALS</span></div>
+          <div class="mandal-grid" id="mandalGrid"></div>
+          <section class="panel mandal-detail" id="mandalDetail" hidden aria-labelledby="mandalDetailTitle">
+            <div class="detail-heading"><div><p class="eyebrow">INDIVIDUAL MANDAL VIEW</p><h3 id="mandalDetailTitle"></h3></div><button class="button button-secondary" id="closeMandalDetail" type="button">Back to Mandals</button></div>
+            <div class="detail-facts" id="mandalDetailFacts"></div>
+            <div class="detail-note" id="mandalDetailNote"></div>
+            <div class="detail-actions"><button class="button button-secondary" id="editMandalButton" type="button">Edit demo note</button><button class="button button-primary" id="viewMandalStopsButton" type="button">Manage bus stops</button><button class="button button-primary" id="viewMandalRoutesButton" type="button">Manage routes</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-stops" data-view-panel="stops" aria-labelledby="stopsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>LOCAL DEMO REGISTRY</p><h2 id="stopsHeading">Bus Stop Management</h2><p class="muted-copy">Verified records are read from shared data; new entries are demo-only and never update passenger pages.</p></div><button class="button button-primary" id="addStopButton" type="button">＋ Add Demo Stop</button></div>
+          <section class="panel data-panel">
+            <div class="filter-row">
+              <label class="search-control"><span class="sr-only">Search bus stops</span><input id="stopSearch" type="search" placeholder="Search bus stops..." autocomplete="off"></label>
+              <label class="select-control"><span class="sr-only">Filter bus stops by mandal</span><select id="stopMandalFilter"><option value="">All mandals</option></select></label>
+              <span class="table-count" id="stopCount"></span>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Bus stop</th><th>Mandal</th><th>Village / location</th><th>Record type</th><th>Actions</th></tr></thead><tbody id="stopsTableBody"></tbody></table></div>
+            <p class="empty-note" id="stopsEmpty" hidden>No bus stop records match. Verified stops will appear when source data is added.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-routes" data-view-panel="routes" aria-labelledby="routesHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>LOCAL DEMO REGISTRY</p><h2 id="routesHeading">Route Management</h2><p class="muted-copy">Routes entered here are marked DEMO and are not published to passenger or tracking modules.</p></div><button class="button button-primary" id="addRouteButton" type="button">＋ Add Demo Route</button></div>
+          <section class="panel data-panel">
+            <div class="filter-row">
+              <label class="search-control"><span class="sr-only">Search routes</span><input id="routeSearch" type="search" placeholder="Search route, start or destination..." autocomplete="off"></label>
+              <label class="select-control"><span class="sr-only">Filter routes by mandal</span><select id="routeMandalFilter"><option value="">All mandals</option></select></label>
+              <span class="table-count" id="routeCount"></span>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Route</th><th>Mandal</th><th>Starting point</th><th>Destination</th><th>Intermediate stops</th><th>Record type</th><th>Actions</th></tr></thead><tbody id="routesTableBody"></tbody></table></div>
+            <p class="empty-note" id="routesEmpty" hidden>No route records match. No verified routes are currently loaded.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-buses" data-view-panel="buses" aria-labelledby="busesHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>DEMO FLEET REGISTER</p><h2 id="busesHeading">Bus Management</h2><p class="muted-copy">Sample bus records only. No bus is connected to live GPS or an operational fleet.</p></div><button class="button button-primary" id="addBusButton" type="button">＋ Add Demo Bus</button></div>
+          <section class="panel data-panel">
+            <div class="filter-row"><label class="search-control"><span class="sr-only">Search buses</span><input id="busSearch" type="search" placeholder="Search bus or route..." autocomplete="off"></label><label class="select-control"><span class="sr-only">Filter buses by status</span><select id="busStatusFilter"><option value="">All statuses</option><option value="Demo assigned">Demo assigned</option><option value="Demo parked">Demo parked</option></select></label><span class="table-count" id="busCount"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>Bus number / demo ID</th><th>Assigned route</th><th>Assigned conductor</th><th>Current status</th><th>Actions</th></tr></thead><tbody id="busesTableBody"></tbody></table></div>
+            <p class="empty-note" id="busesEmpty" hidden>No demo bus records match your search.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-passengers" data-view-panel="passengers" aria-labelledby="passengersHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>SAMPLE RECORDS ONLY</p><h2 id="passengersHeading">Passenger Management</h2><p class="muted-copy">No real account or personal contact information is connected.</p></div></div>
+          <section class="panel data-panel">
+            <div class="filter-row"><label class="search-control"><span class="sr-only">Search passengers</span><input id="passengerSearch" type="search" placeholder="Search demo ID or name..." autocomplete="off"></label><label class="select-control"><span class="sr-only">Filter passengers by account status</span><select id="passengerStatusFilter"><option value="">All statuses</option><option value="Demo sample">Demo sample</option></select></label><span class="table-count" id="passengerCount"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>Demo ID</th><th>Name</th><th>Role</th><th>Contact</th><th>Account status</th><th>Actions</th></tr></thead><tbody id="passengersTableBody"></tbody></table></div>
+            <p class="empty-note" id="passengersEmpty" hidden>No demo passenger records match your search.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-conductors" data-view-panel="conductors" aria-labelledby="conductorsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>SAMPLE RECORDS ONLY</p><h2 id="conductorsHeading">Conductor Management</h2><p class="muted-copy">Demo records do not represent verified employees or active duty assignments.</p></div></div>
+          <section class="panel data-panel">
+            <div class="filter-row"><label class="search-control"><span class="sr-only">Search conductors</span><input id="conductorSearch" type="search" placeholder="Search demo ID or name..." autocomplete="off"></label><label class="select-control"><span class="sr-only">Filter conductors by account status</span><select id="conductorStatusFilter"><option value="">All statuses</option><option value="Demo profile">Demo profile</option></select></label><span class="table-count" id="conductorCount"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>Demo ID</th><th>Name</th><th>Role</th><th>Contact</th><th>Account status</th><th>Actions</th></tr></thead><tbody id="conductorsTableBody"></tbody></table></div>
+            <p class="empty-note" id="conductorsEmpty" hidden>No demo conductor records match your search.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-tickets" data-view-panel="tickets" aria-labelledby="ticketsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>TRAVEL ID DEMO SAMPLES</p><h2 id="ticketsHeading">Ticket Management</h2><p class="muted-copy">These sample references are not issued tickets and are not valid for travel.</p></div><span class="demo-pill">DEMO · NOT VALID FOR TRAVEL</span></div>
+          <section class="panel data-panel">
+            <div class="filter-row"><label class="search-control"><span class="sr-only">Search tickets</span><input id="ticketSearch" type="search" placeholder="Search reference, passenger or journey..." autocomplete="off"></label><label class="select-control"><span class="sr-only">Filter tickets by status</span><select id="ticketStatusFilter"><option value="">All statuses</option><option value="DEMO · NOT VALID FOR TRAVEL">Demo only</option></select></label><span class="table-count" id="ticketCount"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>Demo ticket reference</th><th>Passenger demo ID</th><th>Journey</th><th>Date</th><th>Ticket status</th><th>Actions</th></tr></thead><tbody id="ticketsTableBody"></tbody></table></div>
+            <p class="empty-note" id="ticketsEmpty" hidden>No demo ticket records match your search.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-reports" data-view-panel="reports" aria-labelledby="reportsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>ILLUSTRATIVE DATA</p><h2 id="reportsHeading">Reports &amp; Analytics</h2><p class="muted-copy">Sample activity charts are illustrative only and are not ASR District transport statistics.</p></div><div class="report-actions"><label class="select-control"><span class="sr-only">Select report period</span><select id="reportPeriod"><option value="weekly">Weekly demo</option><option value="monthly">Monthly demo</option></select></label><button class="button button-secondary" id="exportReportButton" type="button">Download demo report</button></div></div>
+          <div class="report-summary" id="reportSummary"></div>
+          <div class="chart-grid">
+            <section class="panel chart-panel" aria-labelledby="reportPassengerTitle"><div class="panel-heading"><div><p class="eyebrow">DEMO ONLY</p><h3 id="reportPassengerTitle">Passenger activity</h3></div><span class="chart-icon icon-blue">↗</span></div><div class="chart-legend"><span class="legend-dot blue-dot"></span>Sample counts</div><div class="bar-chart" id="reportPassengerChart" role="img" aria-label="Demo passenger activity report"></div></section>
+            <section class="panel chart-panel" aria-labelledby="reportTicketTitle"><div class="panel-heading"><div><p class="eyebrow">DEMO ONLY</p><h3 id="reportTicketTitle">Ticket activity</h3></div><span class="chart-icon icon-cyan">▤</span></div><div class="chart-legend"><span class="legend-dot cyan-dot"></span>Sample ticket previews</div><div class="bar-chart" id="reportTicketChart" role="img" aria-label="Demo ticket activity report"></div></section>
+            <section class="panel chart-panel" aria-labelledby="reportRouteTitle"><div class="panel-heading"><div><p class="eyebrow">PLACEHOLDER SERIES</p><h3 id="reportRouteTitle">Route usage</h3></div><span class="chart-icon icon-navy">⇢</span></div><div class="chart-legend"><span class="legend-dot navy-dot"></span>Not actual routes</div><div class="bar-chart horizontal-chart" id="reportRouteChart" role="img" aria-label="Illustrative route usage report"></div><p class="chart-footnote">No verified route usage data is loaded.</p></section>
+            <section class="panel chart-panel" aria-labelledby="reportServiceTitle"><div class="panel-heading"><div><p class="eyebrow">SHARED VERIFIED DATA</p><h3 id="reportServiceTitle">Bus service by mandal</h3></div><span class="chart-icon icon-cyan">⌖</span></div><div class="mandal-bars" id="reportMandalChart"></div><p class="chart-footnote">No verified bus stop or route records are currently loaded.</p></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-notifications" data-view-panel="notifications" aria-labelledby="notificationsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>LOCAL ANNOUNCEMENT PREVIEW</p><h2 id="notificationsHeading">Notifications</h2><p class="muted-copy">Announcements are stored only in this page's memory. They are not delivered to passengers.</p></div><span class="demo-pill">NOT SENT</span></div>
+          <div class="notification-layout">
+            <section class="panel form-panel" aria-labelledby="announcementFormTitle"><div class="panel-heading"><div><p class="eyebrow">CREATE A SAMPLE</p><h3 id="announcementFormTitle">New demo announcement</h3></div></div>
+              <form id="announcementForm">
+                <label class="field-label" for="announcementTitle">Announcement title<input id="announcementTitle" name="title" type="text" maxlength="100" required></label>
+                <label class="field-label" for="announcementMandal">Target mandal<select id="announcementMandal" name="mandalId" required></select></label>
+                <label class="field-label" for="announcementDescription">Description<textarea id="announcementDescription" name="description" rows="4" maxlength="500" required></textarea></label>
+                <div class="form-actions"><button class="button button-primary" type="submit">Create demo preview</button><p id="announcementStatus" class="form-status" role="status" aria-live="polite"></p></div>
+              </form>
+            </section>
+            <div class="notification-column">
+              <section class="panel preview-panel" aria-labelledby="notificationPreviewTitle"><div class="panel-heading"><div><p class="eyebrow">PREVIEW ONLY</p><h3 id="notificationPreviewTitle">Announcement preview</h3></div><span class="preview-dot">DRAFT</span></div><p id="announcementPreviewTitle" class="preview-title">Your title will appear here</p><p id="announcementPreviewMandal" class="preview-mandal">All ASR District mandals</p><p id="announcementPreviewDescription" class="preview-description">Type a message to preview it locally.</p></section>
+              <section class="panel announcement-list-panel" aria-labelledby="announcementsTitle"><div class="panel-heading"><div><p class="eyebrow">THIS PAGE SESSION</p><h3 id="announcementsTitle">Demo announcements</h3></div></div><div id="announcementList" class="announcement-list"></div><p id="announcementsEmpty" class="empty-note">No demo announcements created in this page session.</p></section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settingsHeading" hidden>
+          <div class="page-heading-row"><div><p class="eyebrow"><span></span>LOCAL INTERFACE PREFERENCES</p><h2 id="settingsHeading">Settings</h2><p class="muted-copy">Settings apply to this page only and reset when it reloads.</p></div></div>
+          <div class="settings-grid">
+            <section class="panel settings-panel" aria-labelledby="adminProfileTitle"><div class="panel-heading"><div><p class="eyebrow">SAMPLE ADMIN</p><h3 id="adminProfileTitle">Admin profile</h3></div><span class="admin-avatar avatar-large">AD</span></div>
+              <form id="settingsForm">
+                <label class="field-label" for="adminNameInput">Display name<input id="adminNameInput" type="text" maxlength="60" value="Demo Admin" required></label>
+                <label class="field-label" for="adminRoleInput">Role<input id="adminRoleInput" type="text" value="Sample administrator" readonly></label>
+                <label class="field-label" for="adminLanguage">Language preference<select id="adminLanguage"><option>English</option><option>తెలుగు</option><option>हिन्दी</option><option>ଓଡ଼ିଆ</option></select></label>
+                <label class="field-label" for="adminTheme">Theme preference<select id="adminTheme"><option value="standard">SMART MOVE blue</option><option value="contrast">High contrast</option></select></label>
+                <label class="field-label" for="adminDensity">Interface spacing<select id="adminDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+                <label class="check-row"><input id="adminNotificationPreference" type="checkbox" checked><span><strong>Notification preference</strong><small>Show local demo announcement indicators.</small></span></label>
+                <div class="form-actions"><button class="button button-primary" type="submit">Apply settings</button><p id="settingsStatus" class="form-status" role="status" aria-live="polite"></p></div>
+              </form>
+            </section>
+            <section class="panel settings-note-panel"><span class="settings-note-icon" aria-hidden="true">i</span><div><h3>Demo profile and access</h3><p>This dashboard has no authentication service. The displayed administrator is sample data, and the logout link only opens the existing login page.</p><p>Theme, language, and notification settings affect the current page view only. They are not saved to a browser store or server.</p></div></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="record-dialog" id="recordDialog" aria-labelledby="dialogTitle">
+    <form id="recordForm">
+      <div class="dialog-heading"><div><p class="eyebrow">LOCAL DEMO CHANGE</p><h2 id="dialogTitle">Edit demo record</h2></div><button class="dialog-close" id="closeDialogButton" type="button" aria-label="Close dialog">×</button></div>
+      <div id="recordFields" class="dialog-fields"></div>
+      <p class="dialog-note" id="dialogNote">Changes remain in memory and will not update shared transport data.</p>
+      <div class="form-actions"><button class="button button-primary" id="dialogSaveButton" type="submit">Save demo record</button><button class="button button-secondary" id="cancelDialogButton" type="button">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <script src="transport-data.js"></script>
+  <script src="travel-id-demo.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

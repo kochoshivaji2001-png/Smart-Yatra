@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>SMART MOVE AI Travel Assistant</title>
+  <link rel="stylesheet" href="voice-assistant.css?v=202612080016">
+</head>
+<body>
+  <div class="assistant-shell">
+    <header class="assistant-header">
+      <a class="assistant-brand" href="passenger-dashboard.html" aria-label="SMART MOVE passenger dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <a class="back-dashboard" href="passenger-dashboard.html" data-copy="backDashboard">Back to dashboard</a>
+    </header>
+
+    <main class="assistant-main">
+      <section class="assistant-intro" aria-labelledby="assistantTitle">
+        <div>
+          <p class="eyebrow">SMART MOVE IN WEB</p>
+          <h1 id="assistantTitle" data-copy="title">AI Travel Assistant</h1>
+          <p data-copy="intro">Speak or type to get help with journeys, bus stops and your Digital Travel ID.</p>
+        </div>
+        <label class="language-picker">
+          <span data-copy="languageLabel">Choose language</span>
+          <select id="languageSelect" aria-label="Choose assistant language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="hi">हिन्दी</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+          </select>
+        </label>
+      </section>
+
+      <p class="service-notice" id="serviceNotice" role="note" data-copy="serviceNotice">
+        No AI backend is connected. This assistant uses browser speech tools and searches only verified transport data currently loaded in SMART MOVE.
+      </p>
+
+      <div class="assistant-layout">
+        <section class="conversation-panel" data-copy-aria="conversationLabel" aria-label="Voice travel assistant">
+          <div class="mode-row">
+            <fieldset class="mode-picker">
+              <legend data-copy="modeLabel">Assistance mode</legend>
+              <label><input type="radio" name="assistantMode" value="passenger" checked><span data-copy="passengerMode">Passenger</span></label>
+              <label><input type="radio" name="assistantMode" value="conductor"><span data-copy="conductorMode">Conductor</span></label>
+            </fieldset>
+            <span class="language-indicator" id="languageIndicator">English · en-IN</span>
+          </div>
+
+          <div class="conversation-log" id="conversationLog" role="log" aria-live="polite" aria-relevant="additions text">
+            <article class="chat-message assistant-message">
+              <span class="message-label" data-copy="assistantLabel">SMART MOVE Assistant</span>
+              <p data-copy="welcome">Hello! I can help you explore verified travel information. Choose a language and speak or type a request.</p>
+            </article>
+          </div>
+
+          <section class="voice-controls" aria-labelledby="speakInstruction">
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button id="microphoneButton" class="microphone-button" type="button" aria-label="Start voice input" aria-pressed="false">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="5" width="12" height="25" rx="6"/><path d="M11 23a13 13 0 0 0 26 0M24 36v7m-8 0h16"/></svg>
+            </button>
+            <h2 id="speakInstruction" data-copy="speakNow">Tap the microphone and speak</h2>
+            <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Ready</p>
+            <p class="transcript-caption"><strong data-copy="recognizedLabel">Recognised speech</strong> <span id="recognizedText" data-copy="transcriptPlaceholder">Your words will appear here.</span></p>
+          </section>
+
+          <section class="journey-confirmation" id="journeyConfirmation" aria-labelledby="confirmationTitle" hidden>
+            <h2 id="confirmationTitle" data-copy="confirmHeading">Please confirm your journey</h2>
+            <div class="journey-points">
+              <p><span data-copy="originLabel">Starting point</span><strong id="journeyOrigin"></strong></p>
+              <span class="journey-arrow" aria-hidden="true">→</span>
+              <p><span data-copy="destinationLabel">Destination</span><strong id="journeyDestination"></strong></p>
+            </div>
+            <div class="confirmation-actions">
+              <button id="confirmJourneyButton" class="primary-button" type="button" data-copy="confirmButton">Confirm and search</button>
+              <button id="changeJourneyButton" class="secondary-button" type="button" data-copy="changeButton">Change details</button>
+            </div>
+          </section>
+
+          <div class="assistant-results" id="assistantResults" aria-live="polite"></div>
+
+          <form id="textInputForm" class="text-fallback">
+            <label for="textInput" data-copy="textLabel">Type your request</label>
+            <div class="text-entry">
+              <input id="textInput" type="text" autocomplete="off" data-copy-placeholder="textPlaceholder" placeholder="For example: travel from Paderu to Araku">
+              <button class="primary-button" type="submit" data-copy="sendButton">Send</button>
+            </div>
+          </form>
+
+          <div class="speech-actions" role="group" data-copy-aria="playbackLabel" aria-label="Speech playback controls">
+            <button id="speakResponseButton" type="button" class="playback-button" data-copy="speakResponse">Hear response</button>
+            <button id="repeatButton" type="button" class="playback-button" data-copy="repeat">Repeat</button>
+            <button id="stopSpeakingButton" type="button" class="playback-button stop-button" data-copy="stop">Stop speaking</button>
+            <label class="slow-option"><input id="slowSpeech" type="checkbox"><span data-copy="slowSpeech">Speak slowly</span></label>
+          </div>
+        </section>
+
+        <aside class="help-panel" aria-labelledby="helpTitle">
+          <div class="help-panel-heading">
+            <span class="help-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2"/><path d="M18 3v6m-3-3h6"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow" data-copy="quickHelpEyebrow">QUICK HELP</p>
+              <h2 id="helpTitle" data-copy="quickHelpTitle">What can I help with?</h2>
+            </div>
+          </div>
+          <div class="quick-actions" id="quickActions"></div>
+          <a class="open-travel-id" href="digital-travel-id.html" data-copy="travelIdLink">Open Digital Travel ID</a>
+          <div class="location-card">
+            <div>
+              <strong data-copy="nearbyTitle">Nearby bus stops</strong>
+              <p data-copy="locationPrivacy">Share your location only when you choose. It is used in this page to sort verified stop locations.</p>
+            </div>
+            <button id="useLocationButton" class="secondary-button" type="button" data-copy="useLocation">Use my location</button>
+          </div>
+          <p class="source-note" data-copy="sourceNote">Bus stop, route and GPS details are shown only when verified data is available. Voice support depends on your browser.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="assistant-footer">
+      <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
+      <span>SMART MOVE IN WEB</span>
+    </footer>
+  </div>
+  <script src="transport-data.js?v=202612081100"></script>
+  <script src="voice-assistant.js?v=202612080017"></script>
+</body>
+</html>

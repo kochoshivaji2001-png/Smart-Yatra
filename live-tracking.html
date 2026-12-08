@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Live Bus Tracking | SMART MOVE</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="live-tracking.css?v=202612080012">
+</head>
+<body>
+  <div class="tracking-shell">
+    <header class="tracking-header">
+      <a class="brand" href="passenger-dashboard.html" aria-label="SMART MOVE passenger dashboard">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <a id="backToRouteLink" class="back-route-link" href="passenger-dashboard.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+        Back to Route Details
+      </a>
+    </header>
+
+    <main class="tracking-main">
+      <div class="tracking-title-row">
+        <div>
+          <p class="eyebrow"><span></span> LIVE BUS TRACKING</p>
+          <h1>Follow your journey</h1>
+          <p id="trackingSubtitle" class="tracking-subtitle">Live bus data is shown only when provided by an authorised source.</p>
+        </div>
+        <div id="trackingStatus" class="tracking-status status-unavailable" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="trackingStatusText">Bus location not available</span>
+        </div>
+      </div>
+
+      <div class="tracking-toolbar">
+        <div class="tracking-view-toggle" role="group" aria-label="Tracking view">
+          <button id="showMapButton" class="tracking-view-button active" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-12v15"/></svg>
+            Map View
+          </button>
+          <button id="showListButton" class="tracking-view-button" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            List View
+          </button>
+        </div>
+        <button id="locateMeButton" class="locate-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+          Use My Location
+        </button>
+      </div>
+      <p id="locationFeedback" class="location-feedback" role="status" aria-live="polite"></p>
+
+      <div class="tracking-grid">
+        <div class="tracking-primary">
+          <section id="trackingMapPanel" class="tracking-map-panel" aria-label="Live bus route map">
+            <div class="map-panel-heading">
+              <div>
+                <h2>Live Route Map</h2>
+                <p id="mapCaption">Bus GPS and route details are unavailable.</p>
+              </div>
+              <span class="map-provider">OpenStreetMap</span>
+            </div>
+            <div id="trackingMap" class="tracking-map" aria-label="Interactive map with bus and route locations"></div>
+            <div id="trackingMapEmpty" class="tracking-map-empty" hidden></div>
+            <div class="map-legend" aria-label="Map legend">
+              <span><i class="legend-bus"></i> Bus</span>
+              <span><i class="legend-route"></i> Route stop</span>
+              <span><i class="legend-boarding"></i> Your boarding stop</span>
+              <span><i class="legend-passenger"></i> Your location</span>
+            </div>
+          </section>
+
+          <section id="timelinePanel" class="timeline-panel" aria-labelledby="upcomingTitle" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">STOP-BY-STOP</p>
+                <h2 id="upcomingTitle">Upcoming bus stops</h2>
+              </div>
+              <span id="remainingStops" class="remaining-stops">Stops remaining: not available</span>
+            </div>
+            <ol id="trackingTimeline" class="tracking-timeline"></ol>
+          </section>
+
+          <section class="passenger-guidance" aria-labelledby="guidanceTitle">
+            <h2 id="guidanceTitle">Your trip guidance</h2>
+            <div class="guidance-grid">
+              <article><span>Where to board</span><strong id="boardInstruction">Select a verified boarding stop.</strong></article>
+              <article><span>Next stop</span><strong id="nextStopInstruction">Not available</strong></article>
+              <article><span>Stops remaining</span><strong id="remainingInstruction">Not available</strong></article>
+              <article><span>Where to get down</span><strong id="destinationInstruction">Not available</strong></article>
+              <article class="guidance-arrival"><span>Prepare for arrival</span><strong id="arrivalInstruction">Live arrival information is unavailable.</strong></article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="bus-info-panel" aria-labelledby="busInfoTitle">
+          <div class="bus-info-heading">
+            <span class="bus-info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 17h14M7 17v2m10-2v2M6 13V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M6 13h12M8 13.5h2m4 0h2"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg>
+            </span>
+            <div>
+              <p class="eyebrow">TRIP DETAILS</p>
+              <h2 id="busInfoTitle">Bus information</h2>
+            </div>
+          </div>
+
+          <div class="bus-route-label">
+            <span>Bus number</span>
+            <strong id="busNumber">Not available</strong>
+          </div>
+          <dl class="bus-info-list">
+            <div><dt>Route name</dt><dd id="routeName">Not available</dd></div>
+            <div><dt>Starting point</dt><dd id="startingPoint">Not available</dd></div>
+            <div><dt>Destination</dt><dd id="destination">Not available</dd></div>
+            <div><dt>Current location</dt><dd id="currentLocation">Not available</dd></div>
+            <div><dt>Next stop</dt><dd id="nextStop">Not available</dd></div>
+            <div><dt>Estimated arrival</dt><dd id="arrivalTime">Not available</dd></div>
+            <div><dt>Last updated</dt><dd id="lastUpdated">Not available</dd></div>
+          </dl>
+          <p class="tracking-disclaimer">No simulated bus movement is used. Location updates require an authorised GPS feed.</p>
+
+          <section class="fare-card" aria-labelledby="fareTitle">
+            <div class="fare-heading">
+              <p class="eyebrow">DEMO JOURNEY FARE</p>
+              <h3 id="fareTitle">Payment summary</h3>
+            </div>
+            <dl class="fare-list">
+              <div><dt>Boarding</dt><dd id="fareBoarding">Not selected</dd></div>
+              <div><dt>Destination</dt><dd id="fareDestination">Not selected</dd></div>
+              <div><dt>Passengers</dt><dd>
+                <span class="passenger-stepper">
+                  <button id="passengerMinus" type="button" aria-label="Decrease passenger count">−</button>
+                  <strong id="passengerCount">1</strong>
+                  <button id="passengerPlus" type="button" aria-label="Increase passenger count">+</button>
+                </span>
+              </dd></div>
+              <div class="fare-total"><dt>Total fare</dt><dd id="fareAmount">₹24.00</dd></div>
+            </dl>
+            <button id="payNowButton" class="pay-now-button" type="button">
+              <span>Pay Now</span>
+              <strong id="payNowAmount">₹24.00</strong>
+            </button>
+            <p class="demo-payment-note">DEMO ONLY · No real payment will be processed</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="tracking-footer">
+      <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
+      <span>SMART MOVE IN WEB</span>
+    </footer>
+  </div>
+
+  <dialog id="paymentDialog" class="payment-dialog" aria-labelledby="paymentDialogTitle">
+    <div class="payment-modal">
+      <header class="payment-header">
+        <button id="paymentBackButton" class="payment-back" type="button" aria-label="Go back">←</button>
+        <div class="payment-brand">
+          <span class="payment-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+          </span>
+          <span><strong>SMART MOVE</strong><small>DEMO CHECKOUT</small></span>
+        </div>
+        <span class="payment-demo-pill">DEMO</span>
+      </header>
+
+      <section id="paymentCheckout" class="payment-view active" aria-label="Choose a payment method">
+        <div class="checkout-amount">
+          <span>Total journey amount</span>
+          <strong id="checkoutAmount">₹24.00</strong>
+        </div>
+        <h2 id="paymentDialogTitle">Choose a payment method</h2>
+        <p class="payment-subtitle">No real UPI app or bank account is accessed.</p>
+        <div class="payment-methods">
+          <button class="payment-method" type="button" data-app="Google Pay">
+            <span class="app-icon google-pay">G</span><span><strong>Google Pay</strong><small>UPI · Demo</small></span><i>›</i>
+          </button>
+          <button class="payment-method" type="button" data-app="PhonePe">
+            <span class="app-icon phonepe">Pe</span><span><strong>PhonePe</strong><small>UPI · Demo</small></span><i>›</i>
+          </button>
+          <button class="payment-method" type="button" data-app="Paytm">
+            <span class="app-icon paytm">P</span><span><strong>Paytm</strong><small>UPI · Demo</small></span><i>›</i>
+          </button>
+          <button class="payment-method" type="button" data-app="Other UPI">
+            <span class="app-icon other-upi">UPI</span><span><strong>Other UPI</strong><small>UPI ID · Demo</small></span><i>›</i>
+          </button>
+          <button class="payment-method" type="button" data-app="UPI QR Code">
+            <span class="app-icon qr-icon">▦</span><span><strong>UPI QR Code</strong><small>Scan · Demo</small></span><i>›</i>
+          </button>
+        </div>
+      </section>
+
+      <section id="paymentProcessing" class="payment-view" aria-label="Simulated payment processing">
+        <div class="processing-card">
+          <span class="processing-logo" id="processingLogo">UPI</span>
+          <p>Processing with</p>
+          <h2 id="processingApp">Google Pay</h2>
+          <div class="payment-spinner" aria-label="Processing simulated payment"></div>
+          <strong class="processing-amount" id="processingAmount">₹24.00</strong>
+          <p class="processing-note">Demo transaction · Do not enter PIN or personal details</p>
+          <div class="simulation-actions">
+            <button id="simulateSuccess" class="simulation-success" type="button">Simulate Successful Payment</button>
+            <button id="simulateFailure" class="simulation-failure" type="button">Simulate Failed Payment</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="paymentResult" class="payment-view" aria-label="Payment result">
+        <div id="successResult" class="result-card success-result">
+          <div class="success-animation"><span>✓</span></div>
+          <p>DEMO TRANSACTION</p>
+          <h2>Payment Successful</h2>
+          <strong id="successAmount">₹24.00</strong>
+          <dl>
+            <div><dt>Transaction ID</dt><dd id="successTransactionId">—</dd></div>
+            <div><dt>Status</dt><dd>DEMO SUCCESS</dd></div>
+          </dl>
+          <button id="continueToTicket" class="result-primary" type="button">Continue</button>
+        </div>
+        <div id="failureResult" class="result-card failure-result" hidden>
+          <div class="failure-animation"><span>×</span></div>
+          <p>DEMO TRANSACTION</p>
+          <h2>Payment Failed</h2>
+          <strong id="failureAmount">₹24.00</strong>
+          <p>This is a simulated failure. No money was moved.</p>
+          <button id="tryAgainButton" class="result-primary" type="button">Try Again</button>
+        </div>
+      </section>
+
+      <section id="demoTicketView" class="payment-view" aria-label="Generated demo digital ticket">
+        <article class="demo-ticket-card">
+          <div class="demo-ticket-brand">
+            <div>
+              <span class="demo-ticket-mark">M</span>
+              <span><strong>SMART MOVE</strong><small>IN WEB</small></span>
+            </div>
+            <span class="demo-ticket-status">DEMO SUCCESS</span>
+          </div>
+          <div class="demo-ticket-route">
+            <div><small>BOARDING</small><strong id="ticketBoarding">—</strong></div>
+            <span>→</span>
+            <div><small>DESTINATION</small><strong id="ticketDestination">—</strong></div>
+          </div>
+          <dl class="demo-ticket-info">
+            <div><dt>Passenger</dt><dd id="ticketPassengerName">Garret</dd></div>
+            <div><dt>UTID</dt><dd id="ticketUtid">SM-DEMO-7F3A92</dd></div>
+            <div><dt>Journey date</dt><dd id="ticketDate">—</dd></div>
+            <div><dt>Passenger count</dt><dd id="ticketPassengerCount">1</dd></div>
+            <div><dt>Ticket number</dt><dd id="ticketNumber">—</dd></div>
+            <div><dt>Fare</dt><dd id="ticketFare">—</dd></div>
+          </dl>
+          <div class="demo-ticket-bottom">
+            <div id="demoQrCode" class="demo-qr" aria-label="Demo sample QR code"></div>
+            <div><strong>DEMO QR CODE</strong><span>Not valid for travel</span></div>
+          </div>
+        </article>
+        <button id="ticketDoneButton" class="result-primary ticket-done" type="button">Done</button>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="transport-data.js?v=202612081100"></script>
+  <script src="travel-id-demo.js?v=202612080002"></script>
+  <script src="tracking-map.js?v=202612080013"></script>
+  <script src="live-tracking.js?v=202612080013"></script>
+</body>
+</html>

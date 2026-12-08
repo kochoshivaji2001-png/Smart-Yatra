@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10253E">
+  <title>Digital Travel ID | SMART MOVE</title>
+  <link rel="stylesheet" href="digital-travel-id.css?v=202612080001">
+</head>
+<body>
+  <div class="travel-id-shell">
+    <header class="travel-header">
+      <a class="brand" href="passenger-dashboard.html" aria-label="SMART MOVE passenger dashboard">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+        </span>
+        <span class="brand-text"><strong>SMART <em>MOVE</em></strong><small>IN WEB</small></span>
+      </a>
+      <nav class="travel-nav" aria-label="Travel ID navigation">
+        <a href="voice-assistant.html">Voice Assistant</a>
+        <a href="passenger-dashboard.html">Passenger Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="travel-main">
+      <section class="page-heading" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">PASSENGER SERVICES</p>
+          <h1 id="pageTitle">Digital Travel ID</h1>
+          <p>Keep your travel ID ready to show when requested. This page is a frontend demonstration only.</p>
+        </div>
+        <span class="demo-pill">DEMO DATA · NOT VALID FOR TRAVEL</span>
+      </section>
+
+      <div class="demo-notice" role="note">
+        <strong>Demonstration only</strong>
+        <span>The passenger profile and journey history below are sample information, not a real identity or travel record. No backend or database is connected.</span>
+      </div>
+
+      <div class="travel-grid">
+        <section class="card-panel" aria-labelledby="cardHeading">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">CARD FRONT</p>
+              <h2 id="cardHeading">Your demo Travel ID</h2>
+            </div>
+            <span class="sample-label">SAMPLE</span>
+          </div>
+
+          <article class="id-card" id="travelIdCard" aria-label="Demo SMART MOVE Digital Travel ID card">
+            <div class="id-card-top">
+              <div class="id-card-brand">
+                <span class="mini-brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M17 45V23l15 12 15-12v22M32 13v18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span><strong>SMART MOVE</strong><small>IN WEB</small></span>
+              </div>
+              <span class="id-demo-stamp">DEMO ID</span>
+            </div>
+
+            <div class="id-card-main">
+              <div class="profile-block">
+                <div class="profile-photo" role="img" aria-label="Illustrated placeholder photo for the demo passenger">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="50" fill="#DDF5F8"/>
+                    <circle cx="50" cy="38" r="17" fill="#0878E8" opacity=".88"/>
+                    <path d="M18 88c3-20 15-30 32-30s29 10 32 30" fill="#073B73"/>
+                    <path d="M34 40c2 2 5 3 8 3m16 0c3 0 6-1 8-3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="photo-caption">Sample profile image</span>
+              </div>
+              <div class="identity-fields">
+                <span class="field-label">PASSENGER NAME</span>
+                <strong id="passengerName" class="passenger-name">Demo Passenger</strong>
+                <span class="field-label travel-id-label">UNIQUE TRAVEL ID</span>
+                <strong id="travelIdNumber" class="travel-id-number">SM-DEMO-7F3A92</strong>
+                <span class="id-status">DEMO ONLY · NOT VALID FOR TRAVEL</span>
+              </div>
+              <div class="qr-column">
+                <div class="qr-display" id="qrCode" aria-label="QR code for a non-sensitive demo identifier">
+                  <span class="qr-loading">Preparing demo QR…</span>
+                </div>
+                <span class="qr-caption">DEMO ID ONLY</span>
+              </div>
+            </div>
+
+            <div class="id-card-bottom">
+              <span>SMART MOVE IN WEB · DIGITAL TRAVEL ID</span>
+              <span id="registrationDate">Demo registration · 08 Dec 2026</span>
+            </div>
+            <span class="watermark" aria-hidden="true">DEMO</span>
+          </article>
+
+          <p class="qr-safety-note">The QR contains only the non-sensitive demo identifier. It does not contain a name, photo, journey history or personal data.</p>
+          <div class="card-actions">
+            <button id="downloadIdButton" class="primary-button" type="button">Download ID card</button>
+            <button id="downloadQrButton" class="secondary-button" type="button">Download QR code</button>
+            <button id="printIdButton" class="secondary-button" type="button">Print ID card</button>
+          </div>
+          <p id="downloadStatus" class="action-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="details-panel" aria-labelledby="detailsTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">ID INFORMATION</p>
+              <h2 id="detailsTitle">Demo profile details</h2>
+            </div>
+            <span class="details-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+            </span>
+          </div>
+          <dl class="detail-list">
+            <div><dt>Passenger name</dt><dd id="detailPassengerName">Demo Passenger</dd></div>
+            <div><dt>Travel ID</dt><dd id="detailTravelId">SM-DEMO-7F3A92</dd></div>
+            <div><dt>Registration date</dt><dd id="detailRegistrationDate">Sample date · 08 Dec 2026</dd></div>
+            <div><dt>ID status</dt><dd><span class="status-chip">Demo · Not valid for travel</span></dd></div>
+          </dl>
+          <div class="how-to-show">
+            <h3>How to show your ID</h3>
+            <ol>
+              <li>Open your Travel ID when the conductor asks.</li>
+              <li>Show the demo card and QR on your screen.</li>
+              <li>Never share passwords or one-time codes.</li>
+            </ol>
+          </div>
+          <a class="conductor-link" href="conductor-verification.html">
+            <span>
+              <strong>Conductor demo verification</strong>
+              <small>Open the separate manual verification screen</small>
+            </span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </aside>
+      </div>
+
+      <section class="journey-history" aria-labelledby="historyTitle">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">TRAVEL HISTORY</p>
+            <h2 id="historyTitle">Previous journeys</h2>
+          </div>
+          <span class="sample-label">SAMPLE DATA · NOT REAL TRIPS</span>
+        </div>
+        <p class="history-note">These example journeys are included to demonstrate the layout. No real passenger history is available.</p>
+        <div class="history-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Starting point</th>
+                <th scope="col">Destination</th>
+                <th scope="col">Journey date</th>
+                <th scope="col">Travel ID used</th>
+                <th scope="col">Journey status</th>
+              </tr>
+            </thead>
+            <tbody id="journeyHistoryBody">
+              <tr>
+                <td>Paderu</td><td>Araku Valley</td><td>14 Nov 2026</td><td>SM-DEMO-7F3A92</td><td><span class="journey-status">Sample completed</span></td>
+              </tr>
+              <tr>
+                <td>Araku Valley</td><td>Paderu</td><td>29 Oct 2026</td><td>SM-DEMO-7F3A92</td><td><span class="journey-status">Sample completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="travel-footer">
+      <span>SMART MOVE <i>·</i> Move Smart. Travel Better.</span>
+      <span>SMART MOVE IN WEB · DEMONSTRATION</span>
+    </footer>
+  </div>
+  <script src="travel-id-demo.js?v=202612080001"></script>
+  <script src="digital-travel-id.js?v=202612080002"></script>
+</body>
+</html>
