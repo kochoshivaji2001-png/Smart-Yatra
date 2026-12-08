@@ -786,3 +786,48 @@ input {
   .account-form { padding: 21px 18px; }
   .account-dialog-heading h2 { font-size: 21px; }
 }
+
+
+.top-nav {
+  position: fixed;
+  top: 22px;
+  right: 28px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 37, 62, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.top-nav a {
+  color: #f4f7fb;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.top-nav a:hover,
+.top-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .top-nav {
+    position: relative;
+    top: auto;
+    right: auto;
+    justify-content: center;
+    margin: 0 auto 14px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+  }
+}

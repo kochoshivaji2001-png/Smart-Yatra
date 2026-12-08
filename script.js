@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const activeTab = document.querySelector(".tab.active");
-    const role = activeTab.dataset.role === "conductor" ? "Conductor" : "Passenger";
+    const role = activeTab.dataset.role;
 
     if (identityInput.value.trim() !== DEMO_USERNAME || passwordInput.value !== DEMO_PASSWORD) {
       formMessage.textContent = "Invalid demo credentials. Use Garret and Hannah.";
@@ -64,16 +64,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (role !== "Passenger") {
-      formMessage.textContent = "Please select Passenger Login for the demo.";
-      formMessage.classList.add("error");
-      return;
-    }
-
     sessionStorage.setItem("smartMoveUser", DEMO_USERNAME);
-    formMessage.textContent = "Welcome to SMART MOVE, Garret!";
+    formMessage.textContent = `Welcome to SMART MOVE, ${DEMO_USERNAME}!`;
     formMessage.classList.add("success");
-    window.location.href = "passenger-dashboard.html";
+    if (role === "admin") {
+      window.location.href = "admin-dashboard.html";
+    } else if (role === "conductor") {
+      window.location.href = "conductor-dashboard.html";
+    } else {
+      window.location.href = "passenger-dashboard.html";
+    }
   });
 
   document.getElementById("forgotPassword").addEventListener("click", (event) => {
